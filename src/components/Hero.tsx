@@ -1,5 +1,10 @@
 import { motion } from 'framer-motion'
-import heroImage from '../assets/images/fizza-storefront-pull.jpg'
+import heroVideoMp4 from '../assets/video/fizza-hero.mp4'
+import heroVideoWebm from '../assets/video/fizza-hero.webm'
+import heroPoster from '../assets/video/fizza-hero-poster.jpg'
+
+const prefersReducedMotion =
+  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 const toppings = [
   { icon: '🍅', from: { x: -160, y: -120 }, settle: { x: -120, y: -40 }, delay: 0.4, rotate: -18 },
@@ -15,11 +20,18 @@ export function Hero() {
       id="top"
       className="relative flex min-h-[100svh] items-end overflow-hidden bg-fizza-black pt-24"
     >
-      <div
-        className="animate-kenburns absolute inset-0 h-full w-full bg-cover bg-center opacity-70"
-        style={{ backgroundImage: `url(${heroImage})` }}
+      <video
+        autoPlay={!prefersReducedMotion}
+        muted
+        loop
+        playsInline
+        poster={heroPoster}
+        className="absolute inset-0 h-full w-full object-cover object-center opacity-70"
         aria-hidden="true"
-      />
+      >
+        <source src={heroVideoMp4} type="video/mp4" />
+        <source src={heroVideoWebm} type="video/webm" />
+      </video>
       <div className="absolute inset-0 bg-gradient-to-t from-fizza-black via-fizza-black/60 to-fizza-black/20" />
       <div className="absolute inset-0 bg-gradient-to-r from-fizza-black/70 via-transparent to-fizza-black/40" />
 

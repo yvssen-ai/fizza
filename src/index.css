@@ -16,7 +16,6 @@
   --animate-steam: steam 4s ease-in-out infinite;
   --animate-glow: glow 2.4s ease-in-out infinite;
   --animate-marquee: marquee 22s linear infinite;
-  --animate-kenburns: kenburns 16s ease-in-out infinite alternate;
 
   @keyframes float {
     0%,
@@ -57,14 +56,6 @@
     }
     to {
       transform: translateX(-50%);
-    }
-  }
-  @keyframes kenburns {
-    from {
-      transform: scale(1) translate(0, 0);
-    }
-    to {
-      transform: scale(1.12) translate(-1%, -1%);
     }
   }
 }
